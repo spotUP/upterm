@@ -116,10 +116,10 @@ feeds the userland rig, `vtcon/tools/rig/userland_rig.py`), `dctelnet-vtcon`
 
 After the Build order below (steps 1 to 3 give the artifacts):
 
-    make -C ~/Code/UP-Term/vtcon test                  # optional: host suites
-    make -C ~/Code/UP-Term/vtcon dist                  # every archive below, in build/
-    make -C ~/Code/UP-Term/vtcon dist-pi               # one archive (dist-<id>, id from the table)
-    make -C ~/Code/UP-Term/vtcon dist-check            # each archive lists its Install, Uninstall and Files/VERSIONS
+    make -C ~/Code/UP-Term test                  # optional: host suites
+    make -C ~/Code/UP-Term dist                  # every archive below, in build/
+    make -C ~/Code/UP-Term dist-pi               # one archive (dist-<id>, id from the table)
+    make -C ~/Code/UP-Term dist-check            # each archive lists its Install, Uninstall and Files/VERSIONS
 
 The kit is split into a base and four add-ons (`vtcon/dist/packages.txt` is the
 table; plan `vtcon/thoughts/shared/plans/2026-10-13-kit-split.md`). Each archive has its
@@ -146,11 +146,11 @@ moved repo is listed in the kit's `Files/VERSIONS`.
 
 ## Quick start
 
-    git clone <this repo> ~/Code/UP-Term/upterm        # workspace root = its parent: ~/Code/UP-Term
-    ~/Code/UP-Term/upterm/bin/upterm-bootstrap         # clone every repo at its pinned commit
-    ~/Code/UP-Term/upterm/bin/upterm-doctor            # what is missing on this machine
+    git clone <this repo> ~/Code/UP-Term-workspace/upterm  # workspace root = its parent (or set UPTERM_ROOT)
+    ~/Code/UP-Term-workspace/upterm/bin/upterm-bootstrap         # clone every repo at its pinned commit
+    ~/Code/UP-Term-workspace/upterm/bin/upterm-doctor            # what is missing on this machine
     # toolchains, inputs and parts as in "Set up the whole thing" above, then:
-    make -C ~/Code/UP-Term/vtcon dist                  # the archives of "Build the kit"
+    make -C ~/Code/UP-Term dist                  # the archives of "Build the kit"
 
 `UPTERM_ROOT` overrides the workspace directory. `UPTERM_SRC=<dir>` makes the
 bootstrap clone from existing local checkouts (`<dir>/<path>`) instead of the
@@ -200,7 +200,7 @@ its Makefile. The order below is from what each Makefile reads from the others
 | Repo | Gives you | Needs |
 |---|---|---|
 | vtcon | the console, shell, tools, the kit | the rest, for `make dist` |
-| amiga-pi | `C:amiga-pi`, the pi coding agent (`UP-Term-pi.lha`) | `~/Code/UP-Term/vtcon` (builds from its core in place), vbcc |
+| amiga-pi | `C:amiga-pi`, the pi coding agent (`UP-Term-pi.lha`) | `~/Code/UP-Term` (builds from its core in place), vbcc |
 | ixemul-vtcon | ixemul.library, ixnet.library | Docker, `~/opt/amiga` (NDK headers, libamiga) |
 | upterm-ports | recipes for GNU tools (grep, ncurses, ...) | `~/opt/amiga` |
 | tmux-amiga | tmux 3.6a | `~/opt/amiga`, ixemul-vtcon |
